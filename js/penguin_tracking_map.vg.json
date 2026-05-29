@@ -1,0 +1,99 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": 750,
+  "height": 480,
+  "title": "Where Were Little Penguins Tracked?",
+  "params": [
+    {
+      "name": "zoom_level",
+      "value": 2200,
+      "bind": {
+        "input": "range",
+        "min": 500,
+        "max": 10000,
+        "step": 100,
+        "name": "Zoom: "
+      }
+    },
+    {
+      "name": "center_to",
+      "value": [146.5, -38.5],
+      "bind": {
+        "input": "select",
+        "options": [
+          [146.5, -38.5],
+          [144.9, -37.8],
+          [145.4, -38.5],
+          [137.6, -35.6]
+        ],
+        "labels": ["SE Australia (full)", "Melbourne", "Phillip Island", "Kangaroo Island"],
+        "name": "Map Centre: "
+      }
+    }
+  ],
+  "projection": {
+    "type": "mercator",
+    "center": {"expr": "center_to"},
+    "scale": {"expr": "zoom_level"}
+  },
+  "layer": [
+    {
+      "data": {
+        "url": "https://pcap0001.github.io/little-penguins-dv2/data/southeast_australia.json",
+        "format": {
+          "type": "topojson",
+          "feature": "ne_10m_admin_0_countries"
+        }
+      },
+      "mark": {
+        "type": "geoshape",
+        "fill": "#e6eef2",
+        "stroke": "#9aa6ac",
+        "strokeWidth": 0.5
+      }
+    },
+    {
+      "data": {
+        "url": "https://pcap0001.github.io/little-penguins-dv2/data/little_penguins_tracking_clean.csv"
+      },
+      "mark": {
+        "type": "circle",
+        "size": 10,
+        "opacity": 0.2,
+        "color": "#f20707"
+      },
+      "encoding": {
+        "longitude": {
+          "field": "decimalLongitude",
+          "type": "quantitative"
+        },
+        "latitude": {
+          "field": "decimalLatitude",
+          "type": "quantitative"
+        },
+        "tooltip": [
+          {
+            "field": "organismID",
+            "type": "nominal",
+            "title": "Penguin ID"
+          },
+          {
+            "field": "date",
+            "type": "nominal",
+            "title": "Date"
+          },
+          {
+            "field": "decimalLatitude",
+            "type": "quantitative",
+            "title": "Latitude"
+          },
+          {
+            "field": "decimalLongitude",
+            "type": "quantitative",
+            "title": "Longitude"
+          }
+        ]
+      }
+    }
+  ]
+}
